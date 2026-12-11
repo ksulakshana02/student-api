@@ -1,0 +1,56 @@
+# server:
+#   port: 8080
+
+# spring:
+#   application:
+#     name: student-api
+#   datasource:
+#     url: jdbc:postgresql://${DB_HOST}:5432/${DB_NAME:studentdb}?sslmode=${DB_SSLMODE:verify-full}&sslrootcert=${DB_SSLROOTCERT:/certs/global-bundle.pem}
+#     username: ${DB_USER}
+#     password: ${DB_PASSWORD}
+#   jpa:
+#     hibernate:
+#       ddl-auto: update
+#     open-in-view: false
+
+# management:
+#   endpoints:
+#     web:
+#       exposure:
+#         include: health,info
+#   endpoint:
+#     health:
+#       show-components: always
+#       show-details: never
+
+
+
+server:
+  port: 8080
+
+spring:
+  application:
+    name: student-api
+
+  datasource:
+    url: jdbc:postgresql://${DB_HOST:localhost}:5432/${DB_NAME:studentdb}
+    username: ${DB_USER:postgres}
+    password: ${DB_PASSWORD}
+
+  jpa:
+    hibernate:
+      ddl-auto: update
+    open-in-view: false
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info
+  endpoint:
+    health:
+      show-components: always
+      show-details: never
+      probes:
+        enabled: true
+
