@@ -68,6 +68,8 @@ What it creates:
 ```
 GitHub authenticates to AWS with **OIDC**, so no access keys are stored anywhere. The role trusts only `repo:<you>/student-api:ref:refs/heads/main`, and it can push only to this one ECR repo. ECR tags are **immutable** and every push is scanned.
 
+GitHub may customize the OIDC `sub` claim to include the owner and repository IDs. The AWS role's trust policy must match the exact `sub` emitted by the workflow, as shown by the **Diagnose GitHub OIDC claims** step. For this repository, the observed subject is `repo:ksulakshana02@58368165/student-api@1493102517:ref:refs/heads/main`; a trust policy that still expects `repo:ksulakshana02/student-api:ref:refs/heads/main` will fail with `Not authorized to perform sts:AssumeRoleWithWebIdentity`. Update the role's `token.actions.githubusercontent.com:sub` condition to the emitted subject (and keep the audience condition set to `sts.amazonaws.com`) before rerunning the workflow. This trust-policy change is made in AWS IAM; changing the workflow cannot override the role's trust policy.
+
 ## Phase 5: SonarQube Cloud setup
 
 1. Go to https://sonarcloud.io, sign in with GitHub, choose **Import an organization**, and allow access to the `student-api` repo.
